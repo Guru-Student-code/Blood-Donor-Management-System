@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Donor</title>
+</head>
+
+<body>
+
+    <h1>Blood Donor Management System</h1>
+
+    <a href="/">Home</a> |
+    <a href="/search-donor">Search Donor</a> |
+    <a href="/donors">All Donors</a>
+
+    <hr>
+
+    <h2>Add New Donor</h2>
+
+    <form action="/save-donor" method="post">
+
+        <label>Full Name</label>
+        <input type="text" name="fullName" required>
+        <br><br>
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+        <br><br>
+
+        <label>Gender</label>
+        <input type="text" name="gender">
+        <br><br>
+
+        <label>Blood Group</label>
+        <input type="text" name="bloodGroup">
+        <br><br>
+
+        <label>City</label>
+        <input type="text" name="city">
+        <br><br>
+
+        <label>Phone</label>
+        <input type="number" name="phone">
+        <br><br>
+
+        <label>Email</label>
+        <input type="email" name="email">
+        <br><br>
+
+        <label>Available</label>
+        <input type="checkbox" name="available" value="true">
+        <br><br>
+
+        <button type="submit">Save Donor</button>
+
+    </form>
+
+</body>
+
+</html>

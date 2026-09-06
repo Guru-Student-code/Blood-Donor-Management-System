@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>All Donors</title>
+</head>
+
+<body>
+
+    <h1>Blood Donor Management System</h1>
+
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/add-donor">Add Donor</a> |
+        <a href="/search-donor">Search Donor</a> |
+        <a href="/donors">All Donors</a>
+    </nav>
+
+    <hr>
+
+    <h2>All Donors</h2>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Blood Group</th>
+                <th>City</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Available</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="donor : ${donors}">
+
+                <td th:text="${donor.id}"></td>
+                <td th:text="${donor.fullName}"></td>
+                <td th:text="${donor.age}"></td>
+                <td th:text="${donor.gender}"></td>
+                <td th:text="${donor.bloodGroup}"></td>
+                <td th:text="${donor.city}"></td>
+                <td th:text="${donor.phone}"></td>
+                <td th:text="${donor.email}"></td>
+                <td th:text="${donor.available}"></td>
+
+                <td>
+
+                    <a th:href="@{'/edit-donor/' + ${donor.id}}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{'/delete-donor/' + ${donor.id}}" method="post">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</body>
+
+</html>
