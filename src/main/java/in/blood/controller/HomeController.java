@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import in.blood.dto.DonorRequest;
 import in.blood.dto.DonorResponse;
 import in.blood.service.DonorService;
+import jakarta.validation.Valid;
 
 @Controller
 public class HomeController {
@@ -22,18 +24,21 @@ public class HomeController {
 	private DonorService service;
 	
 	@GetMapping("/")
-	public String home(Model model) {
-		model.addAttribute("donors",service.getAllDonor());
+	public String home() {
 		return "index";
 	}
 	
-	@PostMapping(value="/save-donor",consumes = "application/x-www-form-urlencoded")
-	public String saveDonor(DonorRequest dRequest) {
+	@PostMapping(value="/save-donor")
+	public String saveDonor(@Valid @ModelAttribute("donor") DonorRequest dRequest,BindingResult result) {
+		if(result.hasErrors()) {
+			return "add-donor";
+		}
+		
 		service.saveDonor(dRequest);
 		return "redirect:/";
 	}
 	
-	@PostMapping(value="/donor-delete/{id}")
+	@PostMapping(value="/delete-donor/{id}")
 	public String deleteDonor(@PathVariable Integer id) {
 		service.deleteDonorById(id);
 		return "redirect:/";
@@ -70,7 +75,8 @@ public class HomeController {
 	}
 	
 	@GetMapping("/add-donor")
-	public String addDonorPage() {
+	public String addDonorPage(Model model) {
+	    model.addAttribute("donor", new DonorRequest());
 	    return "add-donor";
 	}
 

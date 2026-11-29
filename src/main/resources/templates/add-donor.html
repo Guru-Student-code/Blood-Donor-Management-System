@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -18,38 +19,65 @@
 
     <h2>Add New Donor</h2>
 
-    <form action="/save-donor" method="post">
+    <form th:action="@{/save-donor}"
+          th:object="${donor}"
+          method="post"
+          novalidate>
 
         <label>Full Name</label>
-        <input type="text" name="fullName" required>
+        <input type="text" th:field="*{fullName}">
+
+        <span th:if="${#fields.hasErrors('fullName')}"
+              th:errors="*{fullName}"
+              style="color:red"></span>
+
         <br><br>
 
         <label>Age</label>
-        <input type="number" name="age" required>
+        <input type="number" th:field="*{age}">
+
+        <span th:if="${#fields.hasErrors('age')}"
+              th:errors="*{age}"
+              style="color:red"></span>
+
         <br><br>
 
         <label>Gender</label>
-        <input type="text" name="gender">
+        <input type="text" th:field="*{gender}">
+
         <br><br>
 
         <label>Blood Group</label>
-        <input type="text" name="bloodGroup">
+        <input type="text" th:field="*{bloodGroup}">
+
+        <span th:if="${#fields.hasErrors('bloodGroup')}"
+              th:errors="*{bloodGroup}"
+              style="color:red"></span>
+
         <br><br>
 
         <label>City</label>
-        <input type="text" name="city">
+        <input type="text" th:field="*{city}">
+
         <br><br>
 
         <label>Phone</label>
-        <input type="number" name="phone">
+        <input type="number" th:field="*{phone}">
+
         <br><br>
 
         <label>Email</label>
-        <input type="email" name="email">
+        <input type="text" th:field="*{email}">
+
+        <span th:if="${#fields.hasErrors('email')}"
+              th:errors="*{email}"
+              style="color:red"></span>
+
         <br><br>
 
         <label>Available</label>
-        <input type="checkbox" name="available" value="true">
+        <input type="checkbox" th:field="*{available}">
+
         <br><br>
 
         <button type="submit">Save Donor</button>
@@ -57,5 +85,4 @@
     </form>
 
 </body>
-
 </html>

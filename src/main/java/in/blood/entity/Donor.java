@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Donor {
@@ -15,15 +16,18 @@ public class Donor {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Integer id;
-	@NotBlank
+	@NotBlank(message= "Name is required")
 	private String fullName;
-	@Min(18)
+	@NotNull(message="Age is required")
+	@Min(value=18, message="Age must be at least 18")
 	private Integer age;
 	private String gender;
+	@NotBlank(message="Plese Enter BloodGroup")
 	private String bloodGroup;
 	private String city;
 	private Long phone;
-	@Email
+	@NotBlank(message="Email is required")
+	@Email(message="Please enter valid email")
 	private String email;
 	private Boolean available;
 	
